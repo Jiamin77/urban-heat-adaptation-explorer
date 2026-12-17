@@ -6,7 +6,7 @@ This is a static, client-side application. It has no user accounts, login route,
 
 | Boundary | What happens |
 | --- | --- |
-| Private GitHub repository | GitHub checks the reader or contributor’s repository access when they view, download or push code. The explorer never receives those GitHub credentials. |
+| Public GitHub repository and GitHub Pages | Anyone can view the published demo and download the source. GitHub checks contributor permissions when someone pushes changes. The explorer never receives those GitHub credentials. |
 | Running the explorer | Whoever can read the static files can inspect the full dataset and run the calculations. The application makes no identity or role checks. A saved HTML copy carries no access restrictions from GitHub. |
 
 ## Follow a request through the code

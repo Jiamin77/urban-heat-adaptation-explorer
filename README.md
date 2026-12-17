@@ -1,48 +1,104 @@
+<div align="center">
+
 # Urban Heat Adaptation Investment Explorer
 
-**A spatial decision-support research prototype by Jiamin Qin · v0.1**
+### Which parks should receive funding for shade, and when should that decision change?
 
-Which parks should receive funding, which interventions should be built, and when would it be worth revisiting those decisions? This interactive demo lets local authority planners, green-space managers and climate adaptation practitioners examine those questions in Greater Manchester.
+A spatial decision-support prototype by **Jiamin Qin** · Greater Manchester · Synthetic data
 
-It accompanies the proposed PhD research *Prioritising Heat Adaptation in Small Public Green Spaces in Greater Manchester*. All five parks, their boundaries, visitor patterns, costs and scores are **synthetic**. The street map is illustrative. The results show how a model responds to assumptions and cannot support real investment decisions.
+**[Explore the live demo →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)** &nbsp; · &nbsp; [Research methods](METHODOLOGY.md) &nbsp; · &nbsp; [Offline version](dist/explorer.html)
 
-## Open the demo
+</div>
 
-**[Download the single-file demo](dist/explorer.html)** using GitHub’s **Download raw file** button, then open the saved HTML in a current version of Chrome or Edge. It contains all data, artwork, styles and code. No package installation, account or internet connection is needed to run the saved copy.
+[![Park explorer showing five fictional parks in Greater Manchester, with Alder Gardens selected and its peak heat stress and visitor use displayed.](assets/previews/park-explorer.png)](https://jiamin77.github.io/urban-heat-adaptation-explorer/)
 
-For development, use Node.js 22.12 or later in the project root. There are no external dependencies.
+*Select a park to compare four interventions. Then test how much a council can achieve across all five parks with £200,000 for construction and £15,000 a year for maintenance.*
+
+## A two-minute tour
+
+### 1. Where do heat and visitor activity overlap?
+
+In [Park explorer](https://jiamin77.github.io/urban-heat-adaptation-explorer/#parks), open **Park plan** at Alder Gardens and switch on **Visitors**. The seating area has the highest Universal Thermal Climate Index (UTCI) at **36.2°C**. It also accounts for **756 of 1,106 person-minutes** in the park. The blue circles show how much time visitors spend in each zone.
+
+![Alder Gardens plan with four heat zones. The seating area has the largest visitor circle, with 28 visitors staying 27 minutes each.](assets/previews/park-plan.png)
+
+### 2. Does the same design always win?
+
+[Compare the four designs](https://jiamin77.github.io/urban-heat-adaptation-explorer/#designs) without changing the park. **Tree planting** leads when every part of the park counts equally. **Shaded seating** rises from third to first when the assessment gives more weight to places where people spend time.
+
+| Area-weighted benefit | Visitor-weighted benefit |
+| :---: | :---: |
+| ![Tree planting ranks first with 95 points. Shaded seating ranks third with 45.](assets/previews/designs-area.png) | ![Shaded seating ranks first with 98 points. Tree planting ranks fourth with 54.](assets/previews/designs.png) |
+
+Try **Stakeholder preferences** and move the resident weight from 0% to 100%. The four designs stay fixed while the balance between residents’ and managers’ priorities changes.
+
+### 3. What can the council afford across five parks?
+
+Open the [Investment optimiser](https://jiamin77.github.io/urban-heat-adaptation-explorer/#investment) and select **Reset**. Under the default budgets, 1,655 of 3,125 portfolios are feasible. The highest-scoring combination earns **365 points** and costs **£182,000 upfront** plus **£14,300 a year**.
+
+At Alder Gardens, that combination relocates the seats for £20,000. Choosing the locally preferred shaded seating instead would add £25,000, more than the £18,000 left in the capital budget.
+
+![Investment optimiser with two budget controls, five funded parks and a table of interventions and costs.](assets/previews/investment.png)
+
+### 4. When is it worth changing the plan?
+
+Choose **Save & test robustness**, then **Changed park use**. Under the new conditions, retaining the original designs earns 307.42 points. Revising four choices earns 333.72. The difference is **26.30 points**, or **7.88%** of the benefit now achievable.
+
+![Decision regret under changed park use. The comparison shows four revised designs and one unchanged choice at Elm Close.](assets/previews/robustness.png)
+
+In the [Robustness heatmap](https://jiamin77.github.io/urban-heat-adaptation-explorer/#robustness), each cell tests a different combination of park use and maintenance costs. With a 20% increase in upkeep, the original plan exceeds the annual limit by **£2,160**. The striped cells show where the original plan is no longer affordable.
+
+![Sensitivity heatmap with relative losses across 35 scenarios. A 40% downward shift in use and unchanged upkeep gives 7.9% loss after rounding.](assets/previews/sensitivity.png)
+
+## Research context
+
+This prototype accompanies the proposed PhD research *Prioritising Heat Adaptation in Small Public Green Spaces in Greater Manchester*. It lets planners and green-space managers examine how a choice at one park can affect investment elsewhere.
+
+All five parks are fictional. The map is schematic, and the costs, usage patterns, preferences and environmental scores are synthetic. The intervention scores are precomputed examples. They illustrate the decision method and cannot predict cooling at a real site.
+
+| Research question | Data and code |
+| :--- | :--- |
+| Where do visitors experience heat? | [Park boundaries](data/parks.geojson) · [Zones](data/zones.geojson) · [Thermal profiles](data/thermal_profiles.json) · [Visitor activity](data/occupancy.json) |
+| Which design ranks first? | [Benefit model](src/benefit-engine.js) · [Stakeholder weights](data/preferences.json) |
+| Which portfolio fits both budgets? | [Interventions and costs](data/interventions.json) · [Exact optimiser](src/optimizer.js) |
+| How stable is the decision? | [Scenario model](src/scenario-engine.js) · [Worked examples](METHODOLOGY.md) |
+
+## Images and implementation
+
+The [seven original screenshots](assets/previews) come directly from this demo. The [street map](src/basemap.js), [park illustrations](src/landscape.js) and [spatial layers](src/map.js) are drawn locally in SVG. The application uses HTML, CSS and JavaScript, runs in the browser and requires no sign-in. See [authentication and data flow](AUTHENTICATION.md).
+
+<details>
+<summary><strong>Run offline, test the model or regenerate the screenshots</strong></summary>
+
+Open the [single-file edition](dist/explorer.html), choose **Download raw file** on GitHub and open the saved HTML in Chrome or Edge. It includes the data, artwork and application code.
+
+For development, use Node.js 22.12 or later in the project root. The application and model tests have no external dependencies.
 
 ```sh
 node scripts/serve.mjs
 ```
 
-Open [the local explorer](http://127.0.0.1:4173/). The source entry point uses ES modules and relative data requests, so serve it over HTTP. For direct file opening, use the bundled edition above.
+Open [the local explorer](http://127.0.0.1:4173/). Run the tests and regenerate the offline edition after changing the source or data.
 
 ```sh
 node --test
 node scripts/offline.mjs
 ```
 
-The second command regenerates `dist/explorer.html`. Run it after changing the source or data and include the refreshed demo in your commit.
+Only the optional [screenshot generator](scripts/previews.cjs) needs Playwright and Chromium. It captures the offline edition with networking disabled.
 
-## A two-minute walkthrough
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node scripts/previews.cjs
+```
 
-1. **Park explorer** — Select Alder Gardens, open **Park plan** and enable **Visitors** alongside **Heat stress**. The seating area combines the highest UTCI (36.2°C) with 756 of the park’s 1,106 person-minutes.
-2. **Design comparison** — Switch from area weighting to visitor weighting. Tree planting leads on area (95 points), while shaded seating leads for visitors (98). Try stakeholder preferences and move the resident weight from 0% to 100%.
-3. **Investment optimiser** — Press **Reset** to restore visitor weighting, £200,000 capital and £15,000 annual upkeep. Across all five parks the optimum spends £182,000 and £14,300 per year, earning 365 points. It relocates seats at Alder Gardens to leave room for improvements elsewhere. Export the choices to CSV or press **Save & test robustness**.
-4. **Robustness** — Choose **Changed park use**. Retaining the original designs loses 26.30 points (7.88%) relative to re-optimising. Choose **Higher upkeep** to see the retained plan breach the annual cap. Select a heatmap cell to explore other combinations.
+</details>
 
-## Code and evidence
+---
 
-| Question | Implementation |
-| --- | --- |
-| Where do heat and visits coincide? | [Data assembly](src/data.js), [interactive map](src/map.js), [schematic basemap](src/basemap.js) |
-| Which intervention scores highest? | [Benefit engine](src/benefit-engine.js), [preference weights](data/preferences.json) |
-| Which choices fit both budgets? | [Exact optimiser](src/optimizer.js), [candidate designs](data/interventions.json) |
-| How much would keeping the original choices cost in benefit? | [Scenario engine](src/scenario-engine.js), [charts and controls](src/charts.js) |
+<div align="center">
 
-[Methodology and worked examples](METHODOLOGY.md) explain the scoring, constraints and limitations. The map uses GeoJSON and local SVG artwork. Intervention scores are precomputed examples, independent of the zone observations. Future work includes measured data, hourly thermal modelling and a matched Greater Manchester–Beijing comparison.
+**[Try the interactive explorer →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)**
 
-## Authentication and data flow
-
-The demo has no sign-in or account system. The private repository controls who can download the source through GitHub. Anyone who receives a saved copy can open its contents. [Authentication and request flow](AUTHENTICATION.md) traces the source and offline paths, including what happens when you save a portfolio or export a CSV.
+</div>
