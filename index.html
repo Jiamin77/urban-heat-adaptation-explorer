@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#114d3e">
+  <meta name="description" content="Compare heat adaptation designs and test investment portfolios for five fictional parks in Greater Manchester.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <title>Urban Heat Adaptation Investment Explorer</title>
+</head>
+<body>
+  <a class="skip" href="#main" data-action="skip">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="#parks" aria-label="Urban Heat Adaptation Investment Explorer home">
+      <svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="12" fill="#115543"/>
+        <circle cx="29" cy="13.5" r="6" fill="#ffc567"/>
+        <path fill="#d9efb3" d="M7 13C20 13 24 19 24 30Q10 31 7 13"/>
+        <path fill="#8fcd93" d="M35.8 21Q23 21 21 36Q34 34 35.8 21"/>
+        <path d="M14 21Q21 27 22 36" fill="none" stroke="#115543" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Urban Heat Adaptation<small>Investment Explorer</small></span>
+    </a>
+    <nav aria-label="Research modules"></nav>
+    <button class="btn subtle" id="guide" data-action="guide">Methodology</button>
+  </div></header>
+  <main class="wrap" id="main" tabindex="-1">
+    <p class="loading">Loading park data… If you opened the source directly, use the local server or the offline edition described in the README.</p>
+  </main>
+  <footer class="wrap"><span>Urban Heat Adaptation Investment Explorer <b>v0.1</b></span><span>Research prototype by Jiamin Qin</span></footer>
+  <dialog id="methods" aria-labelledby="guide-title"></dialog>
+  <div class="sr" role="status" id="status"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

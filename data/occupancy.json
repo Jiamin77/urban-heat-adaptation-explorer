@@ -1,0 +1,22 @@
+[
+  {"zone":"A1","visitors":12,"minutes":14},
+  {"zone":"A2","visitors":9,"minutes":6},
+  {"zone":"A3","visitors":16,"minutes":8},
+  {"zone":"A4","visitors":28,"minutes":27},
+  {"zone":"B1","visitors":15,"minutes":11},
+  {"zone":"B2","visitors":90,"minutes":6},
+  {"zone":"B3","visitors":17,"minutes":9},
+  {"zone":"B4","visitors":12,"minutes":13},
+  {"zone":"C1","visitors":13,"minutes":9},
+  {"zone":"C2","visitors":22,"minutes":5},
+  {"zone":"C3","visitors":32,"minutes":23},
+  {"zone":"C4","visitors":12,"minutes":15},
+  {"zone":"D1","visitors":14,"minutes":12},
+  {"zone":"D2","visitors":27,"minutes":4},
+  {"zone":"D3","visitors":35,"minutes":22},
+  {"zone":"D4","visitors":19,"minutes":17},
+  {"zone":"E1","visitors":11,"minutes":9},
+  {"zone":"E2","visitors":22,"minutes":4},
+  {"zone":"E3","visitors":8,"minutes":18},
+  {"zone":"E4","visitors":14,"minutes":15}
+]

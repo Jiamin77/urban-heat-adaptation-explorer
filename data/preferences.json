@@ -1,0 +1,14 @@
+{
+  "resident": {
+    "area": 0.1,
+    "visitor": 0.4,
+    "space": 0.1,
+    "access": 0.4
+  },
+  "manager": {
+    "area": 0.4,
+    "visitor": 0.1,
+    "space": 0.4,
+    "access": 0.1
+  }
+}

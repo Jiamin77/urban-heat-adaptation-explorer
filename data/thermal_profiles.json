@@ -1,0 +1,22 @@
+[
+  {"zone":"A1","utci":30.2},
+  {"zone":"A2","utci":34.6},
+  {"zone":"A3","utci":32.4},
+  {"zone":"A4","utci":36.2},
+  {"zone":"B1","utci":29.8},
+  {"zone":"B2","utci":33.1},
+  {"zone":"B3","utci":31.6},
+  {"zone":"B4","utci":30.8},
+  {"zone":"C1","utci":34.8},
+  {"zone":"C2","utci":35.5},
+  {"zone":"C3","utci":38.1},
+  {"zone":"C4","utci":35.2},
+  {"zone":"D1","utci":33.7},
+  {"zone":"D2","utci":34.1},
+  {"zone":"D3","utci":37.4},
+  {"zone":"D4","utci":35.3},
+  {"zone":"E1","utci":29.2},
+  {"zone":"E2","utci":31.6},
+  {"zone":"E3","utci":32.7},
+  {"zone":"E4","utci":30.5}
+]

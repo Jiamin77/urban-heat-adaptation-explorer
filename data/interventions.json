@@ -1,0 +1,22 @@
+[
+  {"parkId":"A","id":"trees","name":"Tree planting","capital":55000,"maintenance":4800,"area":95,"visitor":54,"space":74,"access":42,"growth":0.95,"usage":0.3,"heat":0.5},
+  {"parkId":"A","id":"seating","name":"Shaded seating","capital":45000,"maintenance":3000,"area":45,"visitor":98,"space":72,"access":95,"growth":0.08,"usage":1.3,"heat":0.85},
+  {"parkId":"A","id":"path","name":"Path shading","capital":65000,"maintenance":3600,"area":80,"visitor":60,"space":70,"access":52,"growth":0.45,"usage":0.25,"heat":0.25},
+  {"parkId":"A","id":"relocate","name":"Seating relocation","capital":20000,"maintenance":1800,"area":30,"visitor":65,"space":62,"access":83,"growth":0,"usage":0.95,"heat":0.1},
+  {"parkId":"B","id":"trees","name":"Tree planting","capital":65000,"maintenance":4000,"area":88,"visitor":68,"space":76,"access":52,"growth":0.95,"usage":0.6,"heat":0.25},
+  {"parkId":"B","id":"seating","name":"Shaded seating","capital":42000,"maintenance":3200,"area":50,"visitor":52,"space":61,"access":75,"growth":0,"usage":-0.4,"heat":0.45},
+  {"parkId":"B","id":"path","name":"Path shading","capital":65000,"maintenance":4400,"area":85,"visitor":97,"space":94,"access":80,"growth":0.6,"usage":1.1,"heat":0.5},
+  {"parkId":"B","id":"relocate","name":"Seating relocation","capital":19000,"maintenance":1400,"area":22,"visitor":35,"space":58,"access":57,"growth":0,"usage":-0.55,"heat":0.2},
+  {"parkId":"C","id":"trees","name":"Tree planting","capital":60000,"maintenance":5600,"area":91,"visitor":83,"space":61,"access":55,"growth":0.85,"usage":1,"heat":0.65},
+  {"parkId":"C","id":"seating","name":"Shaded seating","capital":46000,"maintenance":3900,"area":56,"visitor":74,"space":73,"access":81,"growth":0.15,"usage":-0.2,"heat":0.9},
+  {"parkId":"C","id":"path","name":"Path shading","capital":54000,"maintenance":3800,"area":68,"visitor":54,"space":78,"access":64,"growth":0.6,"usage":0.1,"heat":0.4},
+  {"parkId":"C","id":"relocate","name":"Seating relocation","capital":23000,"maintenance":2000,"area":34,"visitor":49,"space":64,"access":82,"growth":0,"usage":-0.8,"heat":0.4},
+  {"parkId":"D","id":"trees","name":"Tree planting","capital":80000,"maintenance":5000,"area":97,"visitor":75,"space":74,"access":47,"growth":0.9,"usage":1.1,"heat":0.3},
+  {"parkId":"D","id":"seating","name":"Shaded seating","capital":56000,"maintenance":4500,"area":66,"visitor":93,"space":60,"access":94,"growth":0.12,"usage":0.65,"heat":0.75},
+  {"parkId":"D","id":"path","name":"Path shading","capital":68000,"maintenance":4200,"area":83,"visitor":55,"space":86,"access":69,"growth":0.5,"usage":-0.4,"heat":0.35},
+  {"parkId":"D","id":"relocate","name":"Seating relocation","capital":28000,"maintenance":2200,"area":33,"visitor":51,"space":66,"access":77,"growth":0,"usage":-0.45,"heat":0.7},
+  {"parkId":"E","id":"trees","name":"Tree planting","capital":55000,"maintenance":3900,"area":82,"visitor":57,"space":48,"access":44,"growth":1,"usage":0.2,"heat":0.8},
+  {"parkId":"E","id":"seating","name":"Shaded seating","capital":40000,"maintenance":3600,"area":46,"visitor":59,"space":54,"access":83,"growth":0.05,"usage":-0.3,"heat":0.6},
+  {"parkId":"E","id":"path","name":"Path shading","capital":49000,"maintenance":3400,"area":60,"visitor":51,"space":64,"access":52,"growth":0.65,"usage":0.55,"heat":0.55},
+  {"parkId":"E","id":"relocate","name":"Seating relocation","capital":18000,"maintenance":1600,"area":35,"visitor":61,"space":79,"access":88,"growth":0,"usage":-0.75,"heat":0.3}
+]
