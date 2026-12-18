@@ -7,7 +7,7 @@ const port = Number(process.env.PORT || 4173)
 
 createServer(async (req, res) => {
   const path = req.url === '/' ? '/index.html' : req.url
-  if (req.method !== 'GET' || !/^\/(?:index\.html|assets\/styles\.css|src\/[\w-]+\.js|data\/[\w-]+\.(?:geo)?json|dist\/explorer\.html)$/.test(path)) {
+  if (req.method !== 'GET' || !/^\/(?:(?:index|game)\.html|assets\/(?:styles|game)\.css|src\/(?:game\/)?[\w-]+\.js|data\/[\w-]+\.(?:geo)?json|dist\/(?:explorer|game)\.html)$/.test(path)) {
     res.writeHead(404).end()
     return
   }

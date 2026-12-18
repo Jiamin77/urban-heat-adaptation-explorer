@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5e9">
+  <meta name="description" content="Plan shade for five fictional neighbourhood parks, adapt to a surprise and compare your choices with a planning model.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/game.css">
+  <title>Cooler Together · The Urban Heat Adaptation Challenge</title>
+</head>
+<body>
+  <a class="skip" href="#game">Skip to game</a>
+  <header class="top wrap">
+    <button class="wordmark" data-action="home" aria-label="Cooler Together home"></button>
+    <div class="row">
+      <a class="explorer" href="./index.html" target="_blank" rel="noopener" title="Open the analytical explorer in a new tab">Explorer Mode ↗</a>
+      <button id="sound" class="circle" data-action="sound" aria-label="Sound"></button>
+      <button id="settings" class="circle" data-action="settings" aria-label="Settings and help" title="Settings and help"></button>
+    </div>
+  </header>
+  <main id="game" class="wrap" tabindex="-1"><p>Growing the neighbourhood… Open the hosted game or download the offline edition to play.</p></main>
+  <footer class="wrap"><span>A research game by Jiamin Qin</span><span>Fictional parks · Synthetic data</span><span id="save"></span></footer>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <div role="status" class="sr"></div>
+  <script type="module" src="./src/game/main.js"></script>
+</body>
+</html>

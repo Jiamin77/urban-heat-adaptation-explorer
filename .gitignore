@@ -1,6 +1,7 @@
 node_modules/
 dist/*
 !dist/explorer.html
+!dist/game.html
 .env
 .env.*
 .DS_Store

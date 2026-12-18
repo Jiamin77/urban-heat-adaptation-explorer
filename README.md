@@ -6,7 +6,7 @@
 
 A spatial decision-support prototype by **Jiamin Qin** · Greater Manchester · Synthetic data
 
-**[Explore the live demo →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)** &nbsp; · &nbsp; [Research methods](METHODOLOGY.md) &nbsp; · &nbsp; [Offline version](dist/explorer.html)
+**[Explorer Mode →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)** &nbsp; · &nbsp; **[Game Mode · Cooler Together →](https://jiamin77.github.io/urban-heat-adaptation-explorer/game.html)** &nbsp; · &nbsp; [Research methods](METHODOLOGY.md) &nbsp; · &nbsp; [Game design](GAME_DESIGN.md)
 
 </div>
 
@@ -14,7 +14,19 @@ A spatial decision-support prototype by **Jiamin Qin** · Greater Manchester · 
 
 *Select a park to compare four interventions. Then test how much a council can achieve across all five parks with £200,000 for construction and £15,000 a year for maintenance.*
 
-## A two-minute tour
+## Game Mode · Cooler Together
+
+[![Cooler Together. Sprout invites you to plan the future of five parks. Choose free play or a workshop round.](assets/previews/cooler-together.png)](https://jiamin77.github.io/urban-heat-adaptation-explorer/game.html)
+
+**[Play the challenge](https://jiamin77.github.io/urban-heat-adaptation-explorer/game.html)** · 10–15 minutes · [Rules and research assumptions](GAME_DESIGN.md)
+
+Meet five neighbours, choose how to value cooling and build a plan within two budgets. Submit it to reveal a change before construction. Keep or revise your choices, then compare them with the model under the same conditions. Both modes use the same parks and calculation engines.
+
+[![Selecting shaded seating at Alder Gardens updates the park illustration, Margaret’s response and the remaining capital and upkeep budgets.](assets/previews/game-planning.png)](https://jiamin77.github.io/urban-heat-adaptation-explorer/game.html)
+
+For a group discussion, choose **Workshop** and agree on a round number. After the event, open **Compare perspectives** in the report and try **No funding**. Why do three different assessments now agree at all five parks?
+
+## Explorer Mode · A two-minute tour
 
 ### 1. Where do heat and visitor activity overlap?
 
@@ -65,12 +77,12 @@ All five parks are fictional. The map is schematic, and the costs, usage pattern
 
 ## Images and implementation
 
-The [seven original screenshots](assets/previews) come directly from this demo. The [street map](src/basemap.js), [park illustrations](src/landscape.js) and [spatial layers](src/map.js) are drawn locally in SVG. The application uses HTML, CSS and JavaScript, runs in the browser and requires no sign-in. See [authentication and data flow](AUTHENTICATION.md).
+The [nine screenshots](assets/previews) come directly from the two working modes. The [street map](src/basemap.js), [park landscapes](src/landscape.js), [spatial layers](src/map.js), [isometric parks](src/game/park-art.js) and [Sprout and the neighbours](src/game/friends.js) are drawn locally in SVG. Both modes run in the browser without sign-in. Game Mode saves one round locally when browser storage is available. See [authentication and data flow](AUTHENTICATION.md).
 
 <details>
 <summary><strong>Run offline, test the model or regenerate the screenshots</strong></summary>
 
-Open the [single-file edition](dist/explorer.html), choose **Download raw file** on GitHub and open the saved HTML in Chrome or Edge. It includes the data, artwork and application code.
+Open the [offline Explorer](dist/explorer.html) or [offline game](dist/game.html), choose **Download raw file** on GitHub and open the saved HTML in Chrome or Edge. Each file includes the data, artwork and application code for that mode. The links between modes open the hosted versions.
 
 For development, use Node.js 22.12 or later in the project root. The application and model tests have no external dependencies.
 
@@ -78,19 +90,20 @@ For development, use Node.js 22.12 or later in the project root. The application
 node scripts/serve.mjs
 ```
 
-Open [the local explorer](http://127.0.0.1:4173/). Run the tests and regenerate the offline edition after changing the source or data.
+Open [the local explorer](http://127.0.0.1:4173/) or [the local game](http://127.0.0.1:4173/game.html). Run the tests and regenerate both offline editions after changing the source or data.
 
 ```sh
 node --test
 node scripts/offline.mjs
 ```
 
-Only the optional [screenshot generator](scripts/previews.cjs) needs Playwright and Chromium. It captures the offline edition with networking disabled.
+Only the optional [Explorer screenshots](scripts/previews.cjs) and [game screenshots and workshop test](scripts/game-preview.cjs) need Playwright and Chromium. They run with networking disabled.
 
 ```sh
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node scripts/previews.cjs
+node scripts/game-preview.cjs
 ```
 
 </details>
@@ -99,6 +112,6 @@ node scripts/previews.cjs
 
 <div align="center">
 
-**[Try the interactive explorer →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)**
+**[Explore the model →](https://jiamin77.github.io/urban-heat-adaptation-explorer/)** · **[Play Cooler Together →](https://jiamin77.github.io/urban-heat-adaptation-explorer/game.html)**
 
 </div>
